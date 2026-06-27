@@ -695,7 +695,7 @@
 
     // تصنيف جودة المؤشر بناءً على النسبة المئوية
     function getPerformanceBadge(pct) {
-        if (pct >= 85) return `<span class="badge-level bg-excellent">ممتاز (رسالة محققة)</span>`;
+        if (pct >= 85) return `<span class="badge-level bg-excellent">ممتاز (هدف متحقق)</span>`;
         if (pct >= 75) return `<span class="badge-level bg-very-good">جيد جداً</span>`;
         if (pct >= 60) return `<span class="badge-level bg-good">جيد ومقبول</span>`;
         return `<span class="badge-level bg-needs-dev">بحاجة لتطوير وتعديل</span>`;
@@ -845,10 +845,10 @@
                 axisSection.appendChild(card);
             });
 
-            // دمج جدول الملخص أولاً قبل بطاقات التفاصيل
+            // دمج جدول الملخص أسفل بطاقات التفاصيل في المحور
             summaryTable.appendChild(summaryTbody);
             summaryCard.appendChild(summaryTable);
-            axisSection.insertBefore(summaryCard, axisSection.childNodes[1]);
+            axisSection.appendChild(summaryCard);
 
             container.appendChild(axisSection);
             
